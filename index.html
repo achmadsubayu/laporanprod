@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Produksi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Laporan Produksi</h1>
+        <p>Input data produksi harian terintegrasi otomatis dengan Google Sheets</p>
+      </div>
+      <span id="statusBadge" class="badge">Siap</span>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Form Input -->
+      <section class="card">
+        <h2>Input Laporan Baru</h2>
+        <form id="productionForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tanggal">Tanggal</label>
+              <input type="date" id="tanggal" name="tanggal" required>
+            </div>
+
+            <div class="form-group">
+              <label for="shift">Shift</label>
+              <select id="shift" name="shift" required>
+                <option value="">-- Pilih Shift --</option>
+                <option value="Shift 1">Shift 1</option>
+                <option value="Shift 2">Shift 2</option>
+                <option value="Shift 3">Shift 3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mesin">Mesin</label>
+            <input type="text" id="mesin" name="mesin" placeholder="Contoh: Mesin 01 / Line A" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="operator">Operator</label>
+              <input type="text" id="operator" name="operator" placeholder="Nama operator" required>
+            </div>
+
+            <div class="form-group">
+              <label for="helper">Helper</label>
+              <input type="text" id="helper" name="helper" placeholder="Nama helper (isi '-' jika tidak ada)" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="produk">Produk</label>
+            <input type="text" id="produk" name="produk" placeholder="Kode / jenis produk" required>
+          </div>
+
+          <div class="form-group">
+            <label for="nama_produk_target">Nama Produk di Sheet Target</label>
+            <input type="text" id="nama_produk_target" name="nama_produk_target" placeholder="Sesuaikan dengan nama di sheet target" required>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary">
+            Simpan ke Spreadsheet
+          </button>
+
+          <div id="alertBox" class="alert hidden"></div>
+        </form>
+      </section>
+
+      <!-- Tabel Riwayat Data -->
+      <section class="card">
+        <div class="table-header">
+          <h2>Riwayat Data Masuk</h2>
+          <div class="table-actions">
+            <input type="text" id="searchInput" placeholder="Cari mesin, operator, produk...">
+            <button type="button" id="refreshBtn" class="btn-secondary">Refresh</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Mesin</th>
+                <th>Shift</th>
+                <th>Operator</th>
+                <th>Helper</th>
+                <th>Produk</th>
+                <th>Nama Produk di Sheet Target</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr>
+                <td colspan="7" class="empty-state">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
